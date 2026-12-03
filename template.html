@@ -1940,11 +1940,11 @@ function renderCmDyn(){
   <div class="tp-panel" style="margin-top:16px">${tpHead("form","Propostas emitidas no período — de onde vêm",`<b>${tpN(pro.length)}</b> propostas emitidas no período (só a última de cada card), separadas pela data em que o negócio foi criado`,"",TPC.orange)}
     <div class="cm-g cm-g2">
       <div class="tp-qc"><h4>De negócios criados NO mês</h4>
-        <div style="font-size:32px;font-weight:800;color:#f59e0b;line-height:1.1">${tpN(proMes.length)}</div>
-        <div style="color:var(--muted);font-size:13px;margin-top:2px">propostas · ${tpBRL(sum(proMes,"pv"),0)} · negócios que nasceram neste mês</div></div>
+        <div style="font-size:34px;font-weight:800;color:#f59e0b;line-height:1.15">${tpBRL(sum(proMes,"pv"),0)}</div>
+        <div style="color:var(--muted);font-size:13px;margin-top:2px"><b style="color:var(--ink)">${tpN(proMes.length)}</b> proposta${proMes.length===1?"":"s"} · negócios que nasceram neste mês</div></div>
       <div class="tp-qc"><h4>De negócios de meses ANTERIORES</h4>
-        <div style="font-size:32px;font-weight:800;color:#7c3aed;line-height:1.1">${tpN(proAnt.length)}</div>
-        <div style="color:var(--muted);font-size:13px;margin-top:2px">propostas · ${tpBRL(sum(proAnt,"pv"),0)} · negócios criados em meses passados, retrabalhados agora — <b style="color:var(--ink)">fora do funil acima</b></div></div>
+        <div style="font-size:34px;font-weight:800;color:#7c3aed;line-height:1.15">${tpBRL(sum(proAnt,"pv"),0)}</div>
+        <div style="color:var(--muted);font-size:13px;margin-top:2px"><b style="color:var(--ink)">${tpN(proAnt.length)}</b> proposta${proAnt.length===1?"":"s"} · negócios criados em meses passados, retrabalhados agora — <b style="color:var(--ink)">fora do funil acima</b></div></div>
     </div>
     ${proAnt.length?tpInfo(`Cada card conta só <b>uma</b> proposta (a última). Destas ${tpN(pro.length)}, <b>${tpN(proAnt.length)}</b> (${tpBRL(sum(proAnt,"pv"),0)}) são de negócios criados em meses anteriores que voltaram a andar agora — por isso não entram no funil de cima, que só olha negócios nascidos no mês.`):tpInfo(`Cada card conta só uma proposta (a última). Todas as ${tpN(pro.length)} foram de negócios criados neste mês — nenhuma de meses anteriores.`)}
   </div>
