@@ -1880,8 +1880,6 @@ function renderCmDyn(){
   const D=CM.deals.filter(x=>(!CMF.v||x.v===CMF.v)&&(!CMF.c||x.c===CMF.c));
   const neg=D.filter(x=>cmIn(x.dc,R)), negP=D.filter(x=>cmIn(x.dc,P));
   const DP=cmProps(D), pro=DP.filter(x=>cmIn(x.pd,R)), proP=DP.filter(x=>cmIn(x.pd,P));
-  // separação das propostas do período: as geradas por negócios criados NO mês × por negócios de meses anteriores
-  const proMes=pro.filter(x=>cmIn(x.dc,R)), proAnt=pro.filter(x=>!cmIn(x.dc,R));
   const ven=D.filter(x=>cmIn(x.won,R)), venP=D.filter(x=>cmIn(x.won,P));
   const per=D.filter(x=>cmIn(x.lost,R)), perP=D.filter(x=>cmIn(x.lost,P));
   const sum=(a,k)=>a.reduce((s,x)=>s+(x[k]||0),0);
@@ -1936,25 +1934,6 @@ function renderCmDyn(){
   <div class="tp-panel" style="margin-top:16px" id="sec-funil">${tpHead("trend","Funil dos negócios criados no mês","Só os negócios criados no período, e o que aconteceu com ELES: quantos receberam proposta e quantos viraram venda · mesma base das taxas de conversão abaixo","",TPC.blue)}
     ${cmFunil([{l:"Negócios do mês",n:C.n,c1:"#3b7cf0",c2:"#1d4ed8"},{l:"Com proposta",n:C.p,c1:"#f59e0b",c2:"#d97706"},{l:"Vendas",n:C.w,c1:"#22c55e",c2:"#15803d"}])}
     ${C.w>C.pw?tpInfo(`${C.w-C.pw===1?`1 venda veio de um negócio que fechou`:`${tpN(C.w-C.pw)} vendas vieram de negócios que fecharam`} sem proposta registrada no Bitrix — por isso Vendas (${tpN(C.w)}) fica acima de ${tpN(C.pw)} (os que passaram por proposta, taxa ${tpPct(C.pv,1)}).`):""}
-  </div>
-  <div class="tp-panel" style="margin-top:16px">${tpHead("form","Propostas emitidas no período — de onde vêm",`<b>${tpN(pro.length)}</b> propostas emitidas no período (só a última de cada card), separadas pela data em que o negócio foi criado`,"",TPC.orange)}
-    <div class="cm-g cm-g3">
-      <div class="tp-qc"><h4>De negócios criados NO mês</h4>
-        <div style="font-size:34px;font-weight:800;color:#f59e0b;line-height:1.1">${tpN(proMes.length)} <span style="font-size:16px;font-weight:700;color:var(--muted)">proposta${proMes.length===1?"":"s"}</span></div>
-        <div style="font-size:26px;font-weight:800;color:var(--ink);line-height:1.2;margin-top:4px">${tpBRL(sum(proMes,"pv"),0)}</div>
-        <div style="color:var(--muted);font-size:13px;margin-top:2px">negócios que nasceram neste mês</div></div>
-      <div class="tp-qc"><h4>De negócios de meses ANTERIORES</h4>
-        <div style="font-size:34px;font-weight:800;color:#7c3aed;line-height:1.1">${tpN(proAnt.length)} <span style="font-size:16px;font-weight:700;color:var(--muted)">proposta${proAnt.length===1?"":"s"}</span></div>
-        <div style="font-size:26px;font-weight:800;color:var(--ink);line-height:1.2;margin-top:4px">${tpBRL(sum(proAnt,"pv"),0)}</div>
-        <div style="color:var(--muted);font-size:13px;margin-top:2px">negócios criados em meses passados, retrabalhados agora — <b style="color:var(--ink)">fora do funil acima</b></div></div>
-      <div class="tp-qc"><h4>Total do período</h4>
-        <div style="margin-top:6px;display:grid;gap:9px">
-          <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:26px;font-weight:800;color:#2563eb;line-height:1">${tpN(neg.length)}</span><span style="color:var(--muted);font-size:13px">negócios criados</span></div>
-          <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:26px;font-weight:800;color:#f59e0b;line-height:1">${tpN(pro.length)}</span><span style="color:var(--muted);font-size:13px">propostas · ${tpBRL(sum(pro,"pv"),0)}</span></div>
-          <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:26px;font-weight:800;color:#16a34a;line-height:1">${tpN(ven.length)}</span><span style="color:var(--muted);font-size:13px">vendas · ${tpBRL(sum(ven,"o"),0)}</span></div>
-        </div></div>
-    </div>
-    ${proAnt.length?tpInfo(`Cada card conta só <b>uma</b> proposta (a última). Destas ${tpN(pro.length)}, <b>${tpN(proAnt.length)}</b> (${tpBRL(sum(proAnt,"pv"),0)}) são de negócios criados em meses anteriores que voltaram a andar agora — por isso não entram no funil de cima, que só olha negócios nascidos no mês.`):tpInfo(`Cada card conta só uma proposta (a última). Todas as ${tpN(pro.length)} foram de negócios criados neste mês — nenhuma de meses anteriores.`)}
   </div>
   ${tpHead("trend","Taxas de conversão","Dos negócios criados no período, o que aconteceu com eles até hoje","",TPC.green)}
   <div class="cm-g cm-g3">
